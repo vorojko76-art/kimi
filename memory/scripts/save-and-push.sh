@@ -3,12 +3,10 @@ REPO="/home/user/kimi"
 SESSION_FILE=$(ls /root/.claude/projects/-home-user/*.jsonl 2>/dev/null | head -1)
 [ -z "$SESSION_FILE" ] && exit 0
 
-# Each session gets its own file by session ID to avoid duplicates
 SESSION_ID=$(basename "$SESSION_FILE" .jsonl)
 mkdir -p "$REPO/memory/conversations"
 OUT="$REPO/memory/conversations/$(date +%Y-%m-%d)-${SESSION_ID: -8}.md"
 
-# Overwrite (not append) — always the complete current state
 {
     echo "# Сессия $(date +%Y-%m-%d\ %H:%M)"
     jq -r '
