@@ -22,7 +22,7 @@ OUT="$REPO/memory/conversations/$(date +%Y-%m-%d)-${SESSION_ID: -8}.md"
 } > "$OUT"
 
 cd "$REPO" || exit 0
-git add memory/ > /dev/null 2>&1
+git add -f memory/conversations/ > /dev/null 2>&1
 git diff --cached --quiet && exit 0
 git commit -m "memory: $(date +%Y-%m-%d\ %H:%M)" > /dev/null 2>&1
 git push origin HEAD > /dev/null 2>&1
