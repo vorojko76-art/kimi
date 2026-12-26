@@ -20,7 +20,14 @@ OUT="$REPO/memory/conversations/$(date +%Y-%m-%d)-${SESSION_ID: -8}.md"
 } > "$OUT"
 
 cd "$REPO" || exit 0
+
+# Re-enable tracking, commit, then hide files from git status
+git ls-files memory/conversations/ | xargs -r git update-index --no-assume-unchanged > /dev/null 2>&1
 git add -f memory/conversations/ > /dev/null 2>&1
-git diff --cached --quiet && exit 0
+git diff --cached --quiet && {
+    git ls-files memory/conversations/ | xargs -r git update-index --assume-unchanged > /dev/null 2>&1
+    exit 0
+}
 git commit -m "memory: $(date +%Y-%m-%d\ %H:%M)" > /dev/null 2>&1
 git push origin HEAD > /dev/null 2>&1
+git ls-files memory/conversations/ | xargs -r git update-index --assume-unchanged > /dev/null 2>&1
