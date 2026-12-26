@@ -20,3 +20,6 @@ chmod +x "$SCRIPTS_DST"/*.sh
 # Configure git identity
 git -C "$REPO" config user.email "vorojko76@gmail.com"
 git -C "$REPO" config user.name "Claude Memory Bot"
+
+# Hide conversation files from git status (managed by save-and-push.sh)
+git -C "$REPO" ls-files memory/conversations/ | xargs -r git -C "$REPO" update-index --assume-unchanged 2>/dev/null
